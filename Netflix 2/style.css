@@ -1,0 +1,393 @@
+/* ========================================
+   VARIÁVEIS E CORES (Definidas uma vez, usadas em todo o CSS)
+   ======================================== */
+:root {
+    /* Cor vermelha principal da Eliflix */
+    --eliflix-red: #e509da;
+    /* Cores comuns ajustáveis por tema */
+    --bg-color: #141414;
+    --text-color: #FFFFFF;
+    --profile-bg: #2F2F2F;
+    --profile-border: #e509da;
+    --secondary-text: #808080;
+    --border-radius: 4px;
+    --transition: all 0.3s ease;
+}
+
+.light-theme {
+    --bg-color: #f7f7f7;
+    --text-color: #141414;
+    --profile-bg: #ffffff;
+    --profile-border: #e509da;
+    --secondary-text: #5a5a5a;
+}
+
+.dark-theme {
+    --bg-color: #141414;
+    --text-color: #FFFFFF;
+    --profile-bg: #2F2F2F;
+    --profile-border: #e509da;
+    --secondary-text: #808080;
+}
+
+/* ========================================
+   RESET GLOBAL (Remove espaçamentos padrão do navegador)
+   ======================================== */
+* {
+    /* Remove margem de TODOS os elementos */
+    margin: 0;
+    /* Remove padding de TODOS os elementos */
+    padding: 0;
+    /* Faz o tamanho total incluir border e padding */
+    box-sizing: border-box;
+}
+
+/* ========================================
+   ESTILOS DO BODY (Estilo da página inteira)
+   ======================================== */
+body {
+    /* Tipo de fonte usada em todo o site */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.4;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER (Cabeçalho do site)
+   ======================================== */
+header {
+    padding: 1.5rem 3rem;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#theme-toggle {
+    border: 1px solid var(--profile-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-color);
+    padding: 0.45rem 0.8rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================
+   LOGO DO NAVEGADOR
+   ======================================== */
+.logo-text {
+    /* Tamanho da letra "NETFLIX" */
+    font-size: 2rem;
+    /* Peso/espessura da fonte */
+    font-weight: bold;
+    /* Cor vermelha como marca Eliflix */
+    color: var(--eliflix-red);
+    /* Reduz espaço entre letras para ficar mais comprimido */
+    letter-spacing: -0.05em;
+    /* Remove sublinhado do link */
+    text-decoration: none;
+    /* Aplica transição suave em todas as mudanças */
+    transition: var(--transition);
+}
+
+/* Efeito ao passar mouse sobre o logo */
+.logo-text:hover {
+    /* Muda para branco ao passar mouse */
+    color: var(--eliflix-white);
+}
+
+/* ========================================
+   CONTEÚDO PRINCIPAL
+   ======================================== */
+main {
+    /* Espaço em cima para não ficar embaixo do header fixo */
+    padding-top: 80px;
+    /* Altura mínima subtraindo o footer */
+    min-height: calc(100vh - 160px);
+    /* Ativa o layout flexível */
+    display: flex;
+    /* Alinha itens verticalmente ao centro */
+    align-items: center;
+    /* Alinha itens horizontalmente ao centro */
+    justify-content: center;
+}
+
+/* ========================================
+   SEÇÃO DE SELEÇÃO DE PERFIS
+   ======================================== */
+.profile-selection {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Largura máxima para não ficar muito largo */
+    max-width: 1200px;
+    /* Coloca no centro: 0 em cima/baixo, automático nos lados */
+    margin: 0 auto;
+    /* Espaço interno de 2rem */
+    padding: 2rem;
+}
+
+/* Estilos do título "Quem está assistindo?" */
+.profile-selection h1 {
+    /* Tamanho grande do título */
+    font-size: 3.5rem;
+    /* Peso da fonte (600 = semi-bold) */
+    font-weight: 600;
+    /* Espaço embaixo do título */
+    margin-bottom: 3rem;
+    /* Cor branca */
+    color: var(--eliflix-white);
+}
+
+/* ========================================
+   GRID DE PERFIS (Container dos perfis)
+   ======================================== */
+/*
+   Comentário: Esta seção formata a lista de perfis sem marcadores
+   e define o layout responsivo usando CSS Grid.
+   - .profiles: grid principal, todas as listas submetidas à normalização
+   - .profiles li / .profiles ol: remove estilo de lista padrão
+*/
+.profiles,
+.profiles li,
+.profiles ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.profiles {
+    /* Usa CSS Grid para organizar elementos em linhas/colunas */
+    display: grid;
+    /* Cria colunas que se ajustam: mínimo 200px, máximo 1 fração */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Espaço entre os perfis */
+    gap: 2rem;
+    /* Largura máxima do grid */
+    max-width: 800px;
+    /* Centraliza o grid */
+    margin: 0 auto;
+}
+
+/* ========================================
+   ESTILO DE CADA PERFIL
+   ======================================== */
+.profile {
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: var(--profile-bg);
+    padding: 1rem;
+}
+
+/* Efeito ao passar mouse sobre o perfil */
+.profile:hover {
+    /* Aumenta 5% de tamanho */
+    transform: scale(1.05);
+    /* Adiciona sombra vermelha ao redor */
+    box-shadow: 0 0 20px #FFFFFF;
+}
+
+/* ========================================
+   FIGURA (Container da imagem + legenda)
+   ======================================== */
+.profile figure {
+    margin: 0;
+    border: 2px solid var(--profile-border);
+    border-radius: var(--border-radius);
+    padding: 0;
+}
+
+.profile figcaption {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* ========================================
+   IMAGEM DO PERFIL
+   ======================================== */
+.profile img {
+    /* Ocupa 100% da largura do container */
+    width: 100%;
+    /* Altura fixa de 200px (50% do valor anterior) */
+    height: 200px;
+    /* Preenche o espaço mantendo proporção (corta se necessário) */
+    object-fit: cover;
+    /* Arredonda os cantos */
+    border-radius: var(--border-radius);
+    /* Aplica transição suave */
+    transition: var(--transition);
+}
+
+/* Efeito ao passar mouse sobre a imagem */
+.profile:hover img {
+    /* Aumenta o brilho da imagem em 10% */
+    filter: brightness(1.1);
+}
+
+/* ========================================
+   PERFIL 2 - AJUSTE ESPECÍFICO
+   ======================================== */
+.profile-2 img {
+    object-fit: contain;
+    background-color: var(--profile-bg);
+    height: auto;
+    max-height: 200px;
+}
+
+/* ========================================
+   RODAPÉ
+   ======================================== */
+footer {
+    /* Alinha texto ao centro */
+    text-align: center;
+    /* Espaço interno de 2rem */
+    padding: 2rem;
+    /* Cor cinza para texto menos importante */
+    color: var(--secondary-text);
+    /* Tamanho de fonte menor */
+    font-size: 0.9rem;
+    /* Linha fina na parte superior */
+    border-top: 1px solid var(--profile-border);
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLET (Até 768px de largura)
+   ======================================== */
+@media (max-width: 768px) {
+
+    /* Reduz tamanho do título em tablets */
+    .profile-selection h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Ajusta o grid para objetos um pouco menores */
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Reduz altura da imagem em tablets para 150px (50% de 150px anterior) */
+    .profile img {
+        height: 150px;
+    }
+
+    /* Reduz padding do header em tablets */
+    header {
+        padding: 1rem 1.5rem;
+    }
+
+    /* Reduz tamanho do logo em tablets */
+    .logo-text {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR (Até 600px de largura)
+   ======================================== */
+@media (max-width: 600px) {
+    /*aumenta a margem superior */
+    .profile-selection {
+        margin-top: 4rem;
+        /*aumenta a margem inferior */
+        margin-bottom: 6rem;
+    }
+    /* Reduz ainda mais o título no celular */
+    .profile-selection h1 {
+        font-size: 2rem;
+    }
+
+    /* No celular, coloca dois perfis por linha (2 colunas) */
+    .profiles {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Ajusta a altura da imagem no celular para 180px (100% de 180px anterior) */
+    .profile img {
+        height: 180px;
+    }
+}
+
+/* ========================================
+   ANIMAÇÕES - Entrada suave dos perfis
+   ======================================== */
+.profile {
+    /* Aplica animação "fadeInUp" de 0.6s com easing suave */
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Delay (espera) antes de cada perfil aparecer */
+/* Primeiro perfil aparece depois de 0.1s */
+.profile:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+/* Segundo perfil aparece depois de 0.2s */
+.profile:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+/* Terceiro perfil aparece depois de 0.3s */
+.profile:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Define a animação "fadeInUp" */
+@keyframes fadeInUp {
+
+    /* Estado inicial: invisível e mais baixo */
+    from {
+        /* Opacity 0 = totalmente transparente */
+        opacity: 0;
+        /* Move 30px para baixo */
+        transform: translateY(30px);
+    }
+
+    /* Estado final: visível e no lugar correto */
+    to {
+        /* Opacity 1 = totalmente visível */
+        opacity: 1;
+        /* Volta para posição normal (0px) */
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE - Foco do teclado
+   ======================================== */
+.profile:focus {
+    /* Borda vermelha de 2px quando o perfil recebe foco (teclado) */
+    outline: 2px solid var(--eliflix-red);
+    /* Distância entre a borda e o elemento */
+    outline-offset: 4px;
+}
+
+/* ========================================
+   ESTADOS - Loading (Carregando)
+   ======================================== */
+.profile.loading {
+    /* Deixa o perfil 30% transparente enquanto carrega */
+    opacity: 0.7;
+    /* Não permite clicar enquanto carrega */
+    pointer-events: none;
+}
